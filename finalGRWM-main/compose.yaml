@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: grwm
+      POSTGRES_USER: grwm
+      POSTGRES_PASSWORD: grwm_local
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - grwm-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grwm -d grwm"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  mail:
+    image: axllent/mailpit:v1.28
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+volumes:
+  grwm-db:

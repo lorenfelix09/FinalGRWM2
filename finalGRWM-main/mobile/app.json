@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "GRWM",
+    "slug": "grwm",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#110f0e",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.grwmapp.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.grwmapp.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O GRWM usa as fotos que você selecionar para organizar seu guarda-roupa, perfil e inspirações.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "scheme": "grwm"
+  }
+}
